@@ -145,6 +145,7 @@ in
   environment.systemPackages = with pkgs; [
     android-tools
     ansible
+    atuin
     bat
     btop
     curl
@@ -225,10 +226,13 @@ in
   programs.bash = {
     completion.enable = true;
     interactiveShellInit = ''
-      eval "$(fzf --bash)"
       eval "$(starship init bash)"
       eval "$(zoxide init bash)"
       eval "$(direnv hook bash)"
+      export FZF_CTRL_R_COMMAND="" # CTRL-R assigned to atuin
+      eval "$(fzf --bash)"
+      source ${pkgs.bash-preexec}/share/bash/bash-preexec.sh
+      eval "$(atuin init bash)"
     '';
   };
 
