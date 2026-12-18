@@ -48,10 +48,9 @@ in
     nssmdns4 = true;
     nssmdns6 = true;
     openFirewall = true;
-    publish = {
-      enable = true;
-      workstation = true;
-      addresses = true;
+    settings.publish = {
+      publish-addresses = true;
+      publish-workstation = true;
     };
   };
 
@@ -168,7 +167,7 @@ in
     keepassxc
     libreoffice
     meld
-    minicom
+    picocom
     ncdu
     fastfetch
     nmap
